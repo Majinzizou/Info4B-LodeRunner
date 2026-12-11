@@ -1,0 +1,17 @@
+# Maven
+target/
+
+# IDE
+nbproject/private/
+nb-configuration.xml
+nbactions.xml
+.idea/
+*.iml
+.vscode/
+
+# macOS
+.DS_Store
+._*
+
+# Java
+*.class

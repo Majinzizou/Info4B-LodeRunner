@@ -1,0 +1,45 @@
+package loderunner.utils;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+
+public class ImageLoader {
+    // cache pour ne pas recharger les images à chaque frame, ça serait trop lent
+    private static Map<String, BufferedImage> cacheImages = new HashMap<>();
+
+    public static BufferedImage getImage(String nomFichier) {
+        // si l'image est déjà dans le cache on la retourne directement
+        if (cacheImages.containsKey(nomFichier)) {
+            return cacheImages.get(nomFichier);
+        }
+
+        // sinon on la charge depuis le dossier ressources et on la met en cache
+        try {
+            BufferedImage img = ImageIO.read(new File("src/main/ressources/images/" + nomFichier));
+            cacheImages.put(nomFichier, img);
+            return img;
+        } catch (IOException e) {
+            System.err.println("Erreur : Impossible de charger l'image " + nomFichier);
+            return genererImageErreur();
+        }
+    }
+
+    /**
+     * Méthode générée par l'IA pour faire un carré rose en cas de fichier non
+     * trouvé.
+     */
+    private static BufferedImage genererImageErreur() {
+        BufferedImage backup = new BufferedImage(32, 32, BufferedImage.TYPE_INT_RGB);
+        for (int x = 0; x < 32; x++) {
+            for (int y = 0; y < 32; y++) {
+                backup.setRGB(x, y, 0xFF00FF); // carré rose pour éviter que le programme il s'arrête à cause d'une
+                                               // image mal chargée
+            }
+        }
+        return backup;
+    }
+}
