@@ -1,0 +1,35 @@
+name: Version jouable
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Construction du .jar et du zip
+        run: |
+          javac -encoding UTF-8 -d classes $(find src/main/java -name '*.java')
+          mkdir -p LodeRunner
+          jar --create --file LodeRunner/LodeRunner.jar --main-class loderunner.Main -C classes .
+          git ls-files -z src/main/ressources | xargs -0 cp --parents -t LodeRunner
+          zip -qr LodeRunner.zip LodeRunner
+
+      - name: Publication de la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" LodeRunner.zip \
+            --title "Version jouable $GITHUB_REF_NAME" \
+            --notes "Il faut Java 17 ou plus récent. Décompresser LodeRunner.zip, ouvrir un terminal dans le dossier LodeRunner puis lancer \`java -jar LodeRunner.jar\` (le jeu lit ses images et ses niveaux dans ce dossier)."
