@@ -1,5 +1,7 @@
 # Lode Runner — jeu de plates-formes multijoueur en réseau
 
+[![Compilation](https://github.com/Majinzizou/L2-Info4B-LodeRunner/actions/workflows/ci.yml/badge.svg)](https://github.com/Majinzizou/L2-Info4B-LodeRunner/actions/workflows/ci.yml)
+
 Projet d'**Info4B — Principes des Systèmes d'Exploitation**
 (Licence 2 Informatique, Université de Bourgogne, 2025-2026), en **Java 17** avec
 Swing pour l'affichage et des sockets TCP pour le réseau. Projet réalisé en binôme.
@@ -22,6 +24,10 @@ poursuivent ; pour se défendre, il peut creuser les briques à côté de lui.
 | Creuser | **Espace** creuse la brique en bas à gauche ou en bas à droite, selon la direction |
 | Trous | ils se rebouchent au bout de 80 ticks (4 secondes) ; un garde tombé dedans est bloqué, puis renvoyé à son point de départ |
 | Physique | gravité à chaque tick ; on peut se déplacer en tombant ; les passerelles portent sans bloquer |
+
+<p align="center">
+  <img src="docs/captures/partie.gif" width="560" alt="Animation : le joueur ramasse des lingots pendant qu'un garde le poursuit">
+</p>
 
 ### Modes de jeu
 
@@ -46,7 +52,14 @@ Flèches pour se déplacer et grimper, **Espace** pour creuser.
 
 ## Lancer le projet
 
-Les ressources (images, niveaux, classement) sont lues depuis `src/main/ressources/` :
+**Sans rien compiler** : télécharger `LodeRunner.zip` dans les [Releases](https://github.com/Majinzizou/L2-Info4B-LodeRunner/releases/latest),
+le décompresser, puis dans un terminal ouvert dans le dossier `LodeRunner` (Java 17 ou plus récent) :
+
+```bash
+java -jar LodeRunner.jar
+```
+
+**Depuis les sources** : les ressources (images, niveaux, classement) sont lues depuis `src/main/ressources/` :
 il faut donc lancer les commandes **depuis la racine du dépôt**.
 
 ```bash
@@ -132,8 +145,3 @@ Le code est organisé en couches, sur le modèle d'un système d'exploitation :
 | `loderunner.game` | moteur, physique, IA des gardes, régénération des trous, niveaux |
 | `loderunner.network` | serveur, clients, protocole de messages |
 | `loderunner.ui` | fenêtres Swing, rendu du jeu, clavier, classement |
-
-## Documents
-
-- [Sujet du projet](docs/Sujet.pdf)
-- [Rapport](docs/Rapport_LodeRunner.pdf)
