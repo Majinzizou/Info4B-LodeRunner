@@ -164,7 +164,7 @@ public class GestionnaireNiveaux {
                 bw.newLine();
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Impossible d'enregistrer le niveau " + chemin + " : " + e.getMessage());
         }
 
         if (nbNiveaux < 3)

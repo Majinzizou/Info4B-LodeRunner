@@ -59,7 +59,7 @@ public class LevelLoader {
                 }
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Impossible de lire le niveau " + cheminFichier + " : " + e.getMessage());
         }
         return P;
     }

@@ -73,7 +73,7 @@ public class GestionnaireClient implements Runnable {
         } catch (EOFException | java.net.SocketException e) {
             // le client s'est déconnecté normalement
         } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
+            System.err.println("Erreur de communication avec un client : " + e.getMessage());
         } finally {
             connecte = false;
             fermer();

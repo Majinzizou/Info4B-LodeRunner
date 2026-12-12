@@ -131,7 +131,7 @@ public class Client implements Runnable {
         } catch (EOFException | java.net.SocketException e) {
             System.out.println("Connexion au serveur perdue.");
         } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
+            System.err.println("Erreur de communication avec le serveur : " + e.getMessage());
         } finally {
             fermer();
         }

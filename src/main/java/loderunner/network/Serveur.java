@@ -131,7 +131,7 @@ public class Serveur implements Runnable {
             }
         } catch (IOException e) {
             if (serverSocket != null && !serverSocket.isClosed()) {
-                e.printStackTrace();
+                System.err.println("Erreur du serveur : " + e.getMessage());
             }
         }
     }
@@ -488,7 +488,7 @@ public class Serveur implements Runnable {
                 bw.newLine();
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Impossible d'enregistrer le classement : " + e.getMessage());
         }
     }
 
